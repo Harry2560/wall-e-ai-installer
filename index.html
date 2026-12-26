@@ -1,0 +1,37 @@
+﻿<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wall-E AI · Web Installer</title><style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#172c42,transparent 55%),#090d16;color:#edf5ff;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:auto;padding:36px 22px}h1{font-size:32px;margin:8px 0}h1 em{color:#61ebd9;font-style:normal}.tag{color:#61ebd9;font:600 12px/1.4 system-ui;letter-spacing:.16em}.card{background:#121925;border:1px solid #273141;border-radius:22px;padding:24px;margin:18px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 20px;background:#61ebd9;color:#062320;font-weight:700}button:disabled{opacity:.45;cursor:default}input[type=file]{display:none}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+small{color:#93a4ba}pre{background:#08101b;border:1px solid #273141;border-radius:12px;padding:12px;max-height:200px;overflow:auto;white-space:pre-wrap;font:12px/1.5 monospace;color:#8ff0e4}
+.bar{height:8px;background:#1a2332;border-radius:99px;overflow:hidden;margin:12px 0}.bar>div{height:100%;width:0;background:#61ebd9;transition:width .2s}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.steps div{background:#121925;border:1px solid #273141;border-radius:14px;padding:14px}@media(max-width:600px){.steps{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="tag">WALL-E AI / WEB INSTALLER · BY HARRY</div>
+<h1>插上 USB，<em>唤醒 Wall-E</em></h1>
+<p>无需 VS Code 或烧录软件，Chrome / Edge 直接烧录。全程在本地电脑完成。</p>
+<div class="steps"><div><b>01 连接 USB</b><br><small>用数据线连接 XIAO ESP32-S3，必要时按住 BOOT 再按 RESET</small></div><div><b>02 选择固件</b><br><small>选 merged-binary.bin（整片 0x0）或 xiaozhi.bin（仅 app 0x20000）</small></div><div><b>03 开始烧录</b><br><small>过程中不要拔线，完成后设备自动重启</small></div></div>
+<div class="card"><div class="row"><button id="pick">选择固件文件</button><label class="tag" id="fname">未选择</label><small id="addr"></small></div>
+<div class="row" style="margin-top:14px"><button id="go" disabled>连接并烧录</button><small id="state">等待选择固件</small></div>
+<div class="bar"><div id="pct"></div></div><pre id="log">准备就绪。请使用 Chrome 或 Edge 打开本页（需 localhost 或 HTTPS）。</pre></div>
+<p><small>板型：Seeed Studio XIAO ESP32-S3 Sense · 8MB · 摄像头 OV5640 · 分区 ota_0@0x20000 / assets@0x600000</small></p>
+</main><input type="file" id="file" accept=".bin">
+<script type="module">
+import { ESPLoader, Transport } from "https://cdn.jsdelivr.net/npm/esptool-js@0.5.6/+esm";
+const $=id=>document.getElementById(id), log=s=>{ $('log').textContent += s+'\n'; $('log').scrollTop=$('log').scrollHeight };
+let bytes=null, offset=0;
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=e=>{ const f=e.target.files[0]; if(!f)return; f.arrayBuffer().then(b=>{ bytes=new Uint8Array(b); offset=/merged/i.test(f.name)?0:0x20000; $('fname').textContent=f.name+' ('+(b.byteLength/1048576).toFixed(2)+' MB)'; $('addr').textContent='@0x'+offset.toString(16).toUpperCase(); $('go').disabled=false; $('state').textContent='就绪'; log('已载入 '+f.name+'，烧录地址 0x'+offset.toString(16).toUpperCase()); }) };
+$('go').onclick=async()=>{
+  if(!navigator.serial){ log('浏览器不支持 WebSerial，请用 Chrome / Edge'); return }
+  try{
+    const device=await navigator.serial.requestPort({filters:[{usbVendorId:0x303a}]});
+    await device.open({baudRate:115200});
+    const tr=new Transport(device);
+    const esp=new ESPLoader({transport:tr,baudrate:921600,romBaudrate:115200,terminal:log});
+    $('go').disabled=true; $('state').textContent='连接中…';
+    await esp.main_fn(); log('芯片已连接: '+esp.chipName);
+    await esp.flash_image(bytes,offset,(w,t)=>{const p=Math.round(w/t*100);$('pct').style.width=p+'%';$('state').textContent=p+'%'});
+    log('烧录完成，正在重启…'); await esp.hard_reset(); $('state').textContent='完成';
+  }catch(e){ log('错误: '+e.message); $('state').textContent='失败' }
+  finally{ $('go').disabled=false; try{ await device.close?.() }catch{} }
+};
+</script></body></html>
