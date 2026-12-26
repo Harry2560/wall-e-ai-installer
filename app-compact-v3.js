@@ -174,5 +174,5 @@ const detectedLanguage = browserPrefersVietnamese || timeZone === "Asia/Ho_Chi_M
   ? "vi"
   : "en";
 
-setLanguage(savedLanguage || detectedLanguage, false);
+setLanguage(savedLanguage || "zh", false);
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
