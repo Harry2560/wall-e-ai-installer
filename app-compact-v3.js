@@ -18,7 +18,7 @@
   stepThreeTitle:"醒吧，瓦力", stepThreeBody:"烧录中请勿拔线，完成后设备将自动重启。",
   beforeStart:"出厂预装", fullInstall:"完全出厂预装，<br>无需 OTA 更新。",
   board:"板", format:"格式", verification:"验证", buildVerified:"已验证版本",
-  importantNote:"重要提示", wifiWarning:"安装会清空已保存的 Wi-Fi。重启后连接 **Wall-E AI** 热点重新配网。",
+  importantNote:"重要提示", wifiWarning:"安装会清空已保存的 Wi-Fi。重启后连接 <b>Wall-E AI</b> 热点重新配网。",
   designedBy:"设计 & 开发 by Harry", installerOnline:"安装器在线"
  },
  en: {
@@ -40,7 +40,7 @@
   stepThreeTitle:"Wake up Wall‑E", stepThreeBody:"Do not unplug the cable while flashing. The device will restart automatically.",
   beforeStart:"BEFORE YOU BEGIN", fullInstall:"A complete factory install,<br>with no OTA dependency.",
   board:"Board", format:"Format", verification:"Verification", buildVerified:"Build verified",
-  importantNote:"Important note", wifiWarning:"Installing firmware clears saved Wi‑Fi settings. After Wall‑E restarts, connect to **Wall‑E AI** to configure Wi‑Fi again.",
+  importantNote:"Important note", wifiWarning:"Installing firmware clears saved Wi‑Fi settings. After Wall‑E restarts, connect to <b>Wall‑E AI</b> to configure Wi‑Fi again.",
   designedBy:"Designed & built by Harry", installerOnline:"Installer online"
  }
 };
@@ -70,5 +70,6 @@ function setLanguage(language,remember=true){
  if(remember)localStorage.setItem("wall-e-language",currentLanguage);
 }
 languageButtons.forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.language)));
-setLanguage(localStorage.getItem("wall-e-language")||"zh",false);
+try{localStorage.removeItem("wall-e-language")}catch(e){}
+setLanguage("zh",false);
 document.querySelector("[data-year]").textContent=new Date().getFullYear();

@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10130f">
-    <meta name="description" content="Cài firmware Wall-E AI cho XIAO ESP32-S3 Sense trực tiếp từ trình duyệt.">
+    <meta name="description" content="Wall-E AI 网页烧录器，浏览器直接给 XIAO ESP32-S3 Sense 安装完整固件。">
     <meta property="og:title" content="Wall-E AI — Web Installer">
-    <meta property="og:description" content="Cắm USB. Chọn thiết bị. Wall-E sẵn sàng.">
+    <meta property="og:description" content="插入 USB。唤醒瓦力。">
     <meta property="og:image" content="og.png">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
@@ -39,47 +39,44 @@
       <section class="hero">
         <div class="hero-copy">
           <div class="eyebrow">XIAO ESP32‑S3 SENSE · 8 MB FLASH</div>
-          <h1 data-i18n-html="heroTitle">Cắm USB.<br>Đánh thức <em>Wall‑E.</em></h1>
+          <h1 data-i18n-html="heroTitle">插入USB接口。<br>唤醒<em>瓦力</em>。</h1>
           <p class="lede" data-i18n="heroDescription">
-            Bộ cài chính thức cho robot Wall‑E AI by Huy Vector.
-            Không cần VS Code, không cần cài driver nạp riêng.
+            Wall-E AI 官方网页安装程序，无需 VS Code 或额外烧录软件。
           </p>
 
           <div class="installer-card" data-installer-panel>
             <div class="installer-heading">
               <div>
-                <span class="label" data-i18n="webInstaller">BỘ CÀI WEB</span>
-                <strong data-i18n="readyToFlash">Sẵn sàng nạp firmware</strong>
+                <span class="label" data-i18n="webInstaller">网页安装器</span>
+                <strong data-i18n="readyToFlash">准备安装固件</strong>
               </div>
               <span class="browser-status" data-browser-status>
-                Đang kiểm tra trình duyệt…
+                正在检测浏览器…
               </span>
             </div>
 
             <esp-web-install-button manifest="manifest.json">
               <button class="install-button" slot="activate" type="button">
                 <span class="usb-icon" aria-hidden="true">⌁</span>
-                <span data-i18n="installButton">Kết nối và cài Wall‑E AI</span>
+                <span data-i18n="installButton">连接并安装 Wall-E AI</span>
                 <span class="arrow" aria-hidden="true">→</span>
               </button>
               <span class="unsupported-message" slot="unsupported" data-i18n="unsupportedBrowser">
-                Thiết bị này chưa hỗ trợ nạp qua trình duyệt. Hãy dùng Chrome
-                hoặc Edge trên máy tính.
+                当前设备不支持网页烧录，请使用电脑版 Chrome 或 Edge。
               </span>
               <span class="unsupported-message" slot="not-allowed" data-i18n="openNewTab">
-                Hãy mở trang cài đặt trong một tab riêng để cấp quyền USB.
+                请在新标签页打开安装页以授予 USB 权限。
               </span>
             </esp-web-install-button>
 
             <p class="fine-print" data-i18n="usbHint">
-              Dùng cáp USB truyền dữ liệu. Giữ BOOT rồi nhấn RESET nếu thiết bị
-              không xuất hiện trong danh sách cổng.
+              使用 USB 数据线；如未识别端口，按住 BOOT 再按 RESET。
             </p>
           </div>
         </div>
 
         <div class="hero-showcase">
-          <div class="real-photo-stack" aria-label="Hình ảnh thực tế của Wall-E AI">
+          <div class="real-photo-stack" aria-label="Wall-E AI 小车实拍">
             <figure class="hero-photo hero-photo-one">
               <img
                 src="wall-e-real-01.jpg"
@@ -87,7 +84,7 @@
                 height="1086"
                 loading="eager"
                 data-i18n-alt="realRobotAltOne"
-                alt="Robot Wall-E AI thực tế do Huy Vector chế tạo"
+                alt="Wall-E AI 小车实拍"
               >
             </figure>
             <figure class="hero-photo hero-photo-two">
@@ -97,12 +94,12 @@
                 height="1086"
                 loading="eager"
                 data-i18n-alt="realRobotAltTwo"
-                alt="Robot Wall-E AI bên cạnh chậu cây Huy Vector"
+                alt="Wall-E AI 小车实拍"
               >
             </figure>
           </div>
 
-          <div class="robot-visual" aria-label="Khuôn mặt robot Wall-E">
+          <div class="robot-visual" aria-label="Wall-E 机器人表情">
             <div class="orbit orbit-one"></div>
             <div class="orbit orbit-two"></div>
             <div class="face">
@@ -129,50 +126,49 @@
       <section class="steps" aria-labelledby="steps-title">
         <div class="section-heading">
           <span class="section-index">01—03</span>
-          <h2 id="steps-title" data-i18n="threeSteps">Ba bước là xong</h2>
-          <p data-i18n="localProcess">Toàn bộ quá trình diễn ra trên máy tính của bạn.</p>
+          <h2 id="steps-title" data-i18n="threeSteps">三步搞定</h2>
+          <p data-i18n="localProcess">整个安装过程都在您的本地计算机上运行。</p>
         </div>
 
         <ol class="step-grid">
           <li>
             <span class="step-number">01</span>
             <div class="step-icon cable" aria-hidden="true"></div>
-            <h3 data-i18n="stepOneTitle">Cắm cáp USB</h3>
-            <p data-i18n="stepOneBody">Kết nối XIAO ESP32‑S3 Sense bằng cáp có truyền dữ liệu.</p>
+            <h3 data-i18n="stepOneTitle">连接 USB 电缆</h3>
+            <p data-i18n="stepOneBody">用可传输数据的 USB 线连接 XIAO ESP32-S3 Sense。</p>
           </li>
           <li>
             <span class="step-number">02</span>
             <div class="step-icon port" aria-hidden="true"></div>
-            <h3 data-i18n="stepTwoTitle">Chọn thiết bị</h3>
-            <p data-i18n="stepTwoBody">Bấm nút cài đặt và chọn cổng USB/JTAG của ESP32‑S3.</p>
+            <h3 data-i18n="stepTwoTitle">选择您的设备</h3>
+            <p data-i18n="stepTwoBody">点击安装并选择 ESP32-S3 的 USB/JTAG 端口。</p>
           </li>
           <li>
             <span class="step-number">03</span>
             <div class="step-icon spark" aria-hidden="true">✦</div>
-            <h3 data-i18n="stepThreeTitle">Chờ Wall‑E thức dậy</h3>
-            <p data-i18n="stepThreeBody">Không rút cáp trong lúc nạp. Thiết bị sẽ tự khởi động lại.</p>
+            <h3 data-i18n="stepThreeTitle">醒吧，瓦力</h3>
+            <p data-i18n="stepThreeBody">烧录中请勿拔线，完成后设备将自动重启。</p>
           </li>
         </ol>
       </section>
 
       <section class="details">
         <div class="details-copy">
-          <span class="label" data-i18n="beforeStart">TRƯỚC KHI BẮT ĐẦU</span>
-          <h2 data-i18n-html="fullInstall">Một bản cài đầy đủ,<br>không phụ thuộc OTA.</h2>
+          <span class="label" data-i18n="beforeStart">出厂预装</span>
+          <h2 data-i18n-html="fullInstall">完全出厂预装，<br>无需 OTA 更新。</h2>
         </div>
         <div class="spec-list">
-          <div><span data-i18n="board">Bo mạch</span><strong>Seeed XIAO ESP32‑S3 Sense</strong></div>
-          <div><span>Camera</span><strong>OV5640</strong></div>
-          <div><span data-i18n="format">Định dạng</span><strong>Factory image · 8 MB</strong></div>
-          <div><span data-i18n="verification">Kiểm tra</span><strong data-i18n="buildVerified">Build verified</strong></div>
+          <div><span data-i18n="board">板</span><strong>Seeed XIAO ESP32‑S3 Sense</strong></div>
+          <div><span>Camera</span><strong>OV5640 · 240 × 240</strong></div>
+          <div><span data-i18n="format">格式</span><strong>Factory image · 8 MB</strong></div>
+          <div><span data-i18n="verification">验证</span><strong data-i18n="buildVerified">已验证版本</strong></div>
         </div>
         <aside class="notice">
           <span class="notice-mark">!</span>
           <div>
-            <strong data-i18n="importantNote">Lưu ý quan trọng</strong>
+            <strong data-i18n="importantNote">重要提示</strong>
             <p data-i18n-html="wifiWarning">
-              Cài firmware sẽ xoá Wi‑Fi đã lưu. Sau khi Wall‑E khởi động,
-              kết nối mạng <b>Wall‑E AI</b> để cấu hình lại Wi‑Fi.
+              安装会清空已保存的 Wi-Fi。重启后连接 <b>Wall-E AI</b> 热点重新配网。
             </p>
           </div>
         </aside>
@@ -185,7 +181,7 @@
         <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
         <span>WALL‑E <b>AI</b></span>
       </div>
-      <p><span data-i18n="designedBy">Thiết kế &amp; phát triển bởi Huy Vector</span> · <span data-year></span></p>
+      <p><span data-i18n="designedBy">设计 &amp; 开发 by Harry</span> · <span data-year></span></p>
       <p class="footer-state"><i></i> <span data-i18n="installerOnline">Installer online</span></p>
     </footer>
   </body>
