@@ -1,37 +1,50 @@
-﻿<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wall-E AI · Web Installer</title><style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#172c42,transparent 55%),#090d16;color:#edf5ff;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
-main{max-width:860px;margin:auto;padding:36px 22px}h1{font-size:32px;margin:8px 0}h1 em{color:#61ebd9;font-style:normal}.tag{color:#61ebd9;font:600 12px/1.4 system-ui;letter-spacing:.16em}.card{background:#121925;border:1px solid #273141;border-radius:22px;padding:24px;margin:18px 0}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 20px;background:#61ebd9;color:#062320;font-weight:700}button:disabled{opacity:.45;cursor:default}input[type=file]{display:none}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-small{color:#93a4ba}pre{background:#08101b;border:1px solid #273141;border-radius:12px;padding:12px;max-height:200px;overflow:auto;white-space:pre-wrap;font:12px/1.5 monospace;color:#8ff0e4}
-.bar{height:8px;background:#1a2332;border-radius:99px;overflow:hidden;margin:12px 0}.bar>div{height:100%;width:0;background:#61ebd9;transition:width .2s}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.steps div{background:#121925;border:1px solid #273141;border-radius:14px;padding:14px}@media(max-width:600px){.steps{grid-template-columns:1fr}}
-</style></head><body><main>
-<div class="tag">WALL-E AI / WEB INSTALLER · BY HARRY</div>
-<h1>插上 USB，<em>唤醒 Wall-E</em></h1>
-<p>无需 VS Code 或烧录软件，Chrome / Edge 直接烧录。全程在本地电脑完成。</p>
-<div class="steps"><div><b>01 连接 USB</b><br><small>用数据线连接 XIAO ESP32-S3，必要时按住 BOOT 再按 RESET</small></div><div><b>02 选择固件</b><br><small>选 merged-binary.bin（整片 0x0）或 xiaozhi.bin（仅 app 0x20000）</small></div><div><b>03 开始烧录</b><br><small>过程中不要拔线，完成后设备自动重启</small></div></div>
-<div class="card"><div class="row"><button id="pick">选择固件文件</button><label class="tag" id="fname">未选择</label><small id="addr"></small></div>
-<div class="row" style="margin-top:14px"><button id="go" disabled>连接并烧录</button><small id="state">等待选择固件</small></div>
-<div class="bar"><div id="pct"></div></div><pre id="log">准备就绪。请使用 Chrome 或 Edge 打开本页（需 localhost 或 HTTPS）。</pre></div>
-<p><small>板型：Seeed Studio XIAO ESP32-S3 Sense · 8MB · 摄像头 OV5640 · 分区 ota_0@0x20000 / assets@0x600000</small></p>
-</main><input type="file" id="file" accept=".bin">
+﻿<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wall-E AI — Web Installer</title><style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% -15%,#172c42,transparent 55%),#090d16;color:#edf5ff;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+header,main,footer{max-width:1080px;margin:auto;padding:0 26px}header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #273141}.brand{font-weight:700;letter-spacing:.14em}.brand small{color:#61ebd9;margin-left:12px;letter-spacing:.05em}
+.badge{font:600 12px/1.4 system-ui;letter-spacing:.14em;color:#61ebd9;border:1px solid #2d6b66;background:#0c2a30;border-radius:99px;padding:5px 14px}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.12;margin:44px 0 12px;letter-spacing:-.02em}h1 em{color:#61ebd9;font-style:normal}.sub{color:#93a4ba;max-width:620px;margin:0 0 28px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.card{background:linear-gradient(150deg,#172131,#111722 66%);border:1px solid #273141;border-radius:24px;padding:26px;box-shadow:0 12px 34px #0002}
+.status{display:flex;align-items:center;gap:9px;font-size:13px;color:#61ebd9;margin:0 0 14px}.status:before{content:"";width:8px;height:8px;border-radius:50%;background:#61ebd9;box-shadow:0 0 10px #61ebd9}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 22px;background:#61ebd9;color:#062320;font-weight:700;width:100%;transition:.18s}button:hover{background:#94ffeb}button:disabled{opacity:.45;cursor:default}
+.bar{height:7px;background:#1a2332;border-radius:99px;overflow:hidden;margin:16px 0 10px}.bar>div{height:100%;width:0;background:#61ebd9;transition:width .2s}
+small{color:#93a4ba}pre{background:#08101b;border:1px solid #273141;border-radius:12px;padding:12px;max-height:170px;overflow:auto;white-space:pre-wrap;font:12px/1.5 monospace;color:#8ff0e4;margin:0}
+h2{font-size:15px;letter-spacing:.14em;color:#61ebd9;margin:42px 0 16px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.steps article{background:#121925;border:1px solid #273141;border-radius:18px;padding:18px}.steps b{display:block;color:#61ebd9;font-size:12px;letter-spacing:.1em;margin-bottom:8px}.steps h3{font-size:17px;margin:0 0 6px}.steps p{color:#93a4ba;font-size:13px;margin:0}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.spec div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #273141;padding:10px 0;font-size:13px}.spec small{color:#93a4ba}.spec b{color:#edf5ff;font-weight:600}
+footer{padding:38px 26px 50px;color:#6d8298;font-size:12px;text-align:center}
+</style></head><body><header><div class="brand">WALL-E AI <small>WEB INSTALLER</small></div><span class="badge">READY TO INSTALL</span></header><main>
+<h1>Plug in USB.<br>Wake up <em>Wall-E.</em></h1>
+<p class="sub">Wall-E AI 官方同款网页烧录器。无需 VS Code 或烧录软件，Chrome / Edge 直接把固件写入 XIAO ESP32-S3。全程在本地电脑完成，不依赖 OTA。</p>
+<div class="hero"><section class="card">
+<p class="status" id="st">Your browser is ready</p>
+<button id="go">Connect and install Wall-E AI</button>
+<div class="bar"><div id="pct"></div></div>
+<p id="msg" style="margin:0 0 12px">连接后自动下载并烧录完整镜像，请勿拔线。</p>
+<pre id="log">等待开始。请使用 Chrome 或 Edge 打开本页（localhost 或 HTTPS）。</pre></section>
+<aside class="card"><div class="tag" style="color:#61ebd9;font:600 12px system-ui;letter-spacing:.14em">WALL-E AI / XIAO-SENSE-TRACKS</div><h3 style="margin:10px 0 4px;font-size:22px">VOICE · VISION · MOTION</h3><small>Factory image · 8 MB · Build verified</small>
+<div class="spec"><div><small>Board</small><b>Seeed XIAO ESP32-S3 Sense</b></div><div><small>Camera</small><b>OV5640</b></div><div><small>Flash</small><b>0x0 整片 8MB</b></div><div><small>WiFi</small><b>烧录后保留</b></div></div></aside></div>
+<h2>01—03 &nbsp; READY IN THREE STEPS</h2>
+<div class="steps"><article><b>01</b><h3>Connect the USB cable</h3><p>用数据线连接 XIAO ESP32-S3；没识别到就按住 BOOT 再按 RESET。</p></article><article><b>02</b><h3>Select your device</h3><p>点击安装，在弹出的端口列表里选 ESP32-S3 的 USB/JTAG 端口。</p></article><article><b>03</b><h3>Wake up Wall-E</h3><p>烧录中不要拔线，完成后设备自动重启，开机无白扫。</p></article></div>
+</main><footer>EROS · WALL-E AI BY HARRY &nbsp;·&nbsp; 整片镜像含语音模型与网页控制台</footer>
 <script type="module">
 import { ESPLoader, Transport } from "https://cdn.jsdelivr.net/npm/esptool-js@0.5.6/+esm";
-const $=id=>document.getElementById(id), log=s=>{ $('log').textContent += s+'\n'; $('log').scrollTop=$('log').scrollHeight };
-let bytes=null, offset=0;
-$('pick').onclick=()=>$('file').click();
-$('file').onchange=e=>{ const f=e.target.files[0]; if(!f)return; f.arrayBuffer().then(b=>{ bytes=new Uint8Array(b); offset=/merged/i.test(f.name)?0:0x20000; $('fname').textContent=f.name+' ('+(b.byteLength/1048576).toFixed(2)+' MB)'; $('addr').textContent='@0x'+offset.toString(16).toUpperCase(); $('go').disabled=false; $('state').textContent='就绪'; log('已载入 '+f.name+'，烧录地址 0x'+offset.toString(16).toUpperCase()); }) };
+const $=id=>document.getElementById(id), log=s=>{ $('log').textContent+=s+'\n'; $('log').scrollTop=$('log').scrollHeight };
+if(!navigator.serial){ $('st').textContent='浏览器不支持 WebSerial'; $('go').disabled=true; log('请使用电脑版 Chrome 或 Edge 打开。') }
 $('go').onclick=async()=>{
-  if(!navigator.serial){ log('浏览器不支持 WebSerial，请用 Chrome / Edge'); return }
+  let device;
   try{
-    const device=await navigator.serial.requestPort({filters:[{usbVendorId:0x303a}]});
+    $('go').disabled=true; $('st').textContent='Downloading firmware…'; $('msg').textContent='正在加载固件…';
+    const r=await fetch('./merged-binary.bin'); if(!r.ok)throw Error('固件下载失败 '+r.status);
+    const bytes=new Uint8Array(await r.arrayBuffer());
+    log('固件就绪: '+(bytes.length/1048576).toFixed(2)+' MB');
+    device=await navigator.serial.requestPort({filters:[{usbVendorId:0x303a}]});
     await device.open({baudRate:115200});
-    const tr=new Transport(device);
-    const esp=new ESPLoader({transport:tr,baudrate:921600,romBaudrate:115200,terminal:log});
-    $('go').disabled=true; $('state').textContent='连接中…';
-    await esp.main_fn(); log('芯片已连接: '+esp.chipName);
-    await esp.flash_image(bytes,offset,(w,t)=>{const p=Math.round(w/t*100);$('pct').style.width=p+'%';$('state').textContent=p+'%'});
-    log('烧录完成，正在重启…'); await esp.hard_reset(); $('state').textContent='完成';
-  }catch(e){ log('错误: '+e.message); $('state').textContent='失败' }
-  finally{ $('go').disabled=false; try{ await device.close?.() }catch{} }
+    const esp=new ESPLoader({transport:new Transport(device),baudrate:921600,romBaudrate:115200,terminal:log});
+    $('st').textContent='Connecting…'; await esp.main_fn(); log('芯片已连接: '+esp.chipName);
+    $('st').textContent='Flashing…';
+    await esp.flash_image(bytes,0,(w,t)=>{const p=Math.round(w/t*100);$('pct').style.width=p+'%';$('msg').textContent=p+'% · 请勿拔线'});
+    log('烧录完成，正在重启…'); await esp.hard_reset(); $('st').textContent='Installed · Wall-E is awake'; $('msg').textContent='安装完成，可拔线通电。';
+  }catch(e){ log('错误: '+e.message); $('st').textContent='Installation failed'; $('msg').textContent=e.message }
+  finally{ $('go').disabled=false; try{ await device?.close?.() }catch{} }
 };
 </script></body></html>
