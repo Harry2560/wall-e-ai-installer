@@ -910,3 +910,14 @@ footer {
     animation-iteration-count: 1 !important;
   }
 }
+.hero{row-gap:24px;padding-bottom:48px}
+.install-pair{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:24px}
+.install-pair .installer-card{max-width:none;min-width:0}
+.desktop-card .install-button{background:#fff;text-decoration:none}
+.desktop-card .install-button:hover{background:#efffb9}
+.desktop-card summary{cursor:pointer;font-weight:700;line-height:1.6}
+.desktop-card ol{font-size:14px;line-height:1.7;padding-left:1.4em;overflow-wrap:anywhere}
+.desktop-card li+li{margin-top:8px}
+html[lang^=zh] .desktop-card [lang=en],html[lang=en] .desktop-card [lang=zh]{display:none}
+@media(max-width:1180px){.hero-showcase{grid-row:3}.install-pair{grid-row:2}}
+@media(max-width:850px){.install-pair{grid-template-columns:1fr;gap:16px}}
