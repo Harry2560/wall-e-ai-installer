@@ -1,3 +1,34 @@
-﻿{ "name": "Wall-E AI", "version": "2.4.0", "new_install_prompt_erase": false, "new_install_improv_wait_time": 0,
-  "builds": [ { "chipFamily": "ESP32-S3", "improv": false,
-    "parts": [ { "path": "merged-binary.bin", "offset": 0 } ] } ] }
+{
+  "name": "Wall-E AI",
+  "version": "2.5.6",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "improv": false,
+      "parts": [
+        {
+          "path": "firmware/2.5.6/bootloader.bin",
+          "offset": 0
+        },
+        {
+          "path": "firmware/2.5.6/partition-table.bin",
+          "offset": 32768
+        },
+        {
+          "path": "firmware/2.5.6/xiaozhi-xiao-tracks.bin",
+          "offset": 131072
+        },
+        {
+          "path": "firmware/2.5.6/assets.bin",
+          "offset": 6291456
+        },
+        {
+          "path": "firmware/2.5.6/ota-init.bin",
+          "offset": 53248
+        }
+      ]
+    }
+  ]
+}

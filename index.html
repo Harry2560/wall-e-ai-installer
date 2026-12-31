@@ -13,8 +13,8 @@
     <title>Wall-E AI — Web Installer</title>
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="stylesheet" href="styles-compact-v3.css?v=center1">
-    <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
-    <script type="module" src="app-compact-v3.js?v=2"></script>
+    <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+    <script type="module" src="app-compact-v3.js?v=2.5.6"></script>
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -26,7 +26,7 @@
         <span>WALL‑E <b>AI</b></span>
       </a>
       <div class="header-actions">
-        <div class="version"><i></i> Firmware 2.4.0</div>
+        <div class="version"><i></i> Firmware 2.5.6</div>
         <div class="language-switcher" role="group" aria-label="Language">
           <button type="button" data-language="zh" aria-pressed="false">中文</button>
           <span>/</span>
@@ -104,7 +104,7 @@
               </span>
             </div>
 
-            <esp-web-install-button manifest="manifest.json">
+            <esp-web-install-button manifest="manifest.json?v=2.5.6">
               <button class="install-button" slot="activate" type="button">
                 <span class="usb-icon" aria-hidden="true">⌁</span>
                 <span data-i18n="installButton">连接并安装 Wall-E AI</span>
@@ -119,7 +119,7 @@
             </esp-web-install-button>
 
             <p class="fine-print" data-i18n="usbHint">
-              使用 USB 数据线；如未识别端口，按住 BOOT 再按 RESET。
+              已有支持 OTA 的小车可联网重启更新。USB 烧录时如需保留设置，请勿勾选 Erase device。未授权设备需扫码付款并等待放行。
             </p>
           </div>
           <div class="installer-card desktop-card">
@@ -164,21 +164,21 @@
 
       <section class="details">
         <div class="details-copy">
-          <span class="label" data-i18n="beforeStart">出厂预装</span>
-          <h2 data-i18n-html="fullInstall">完全出厂预装，<br>无需 OTA 更新。</h2>
+          <span class="label" data-i18n="beforeStart">安装前须知</span>
+          <h2 data-i18n-html="fullInstall">双分区固件，<br>支持无线升级。</h2>
         </div>
         <div class="spec-list">
           <div><span data-i18n="board">板</span><strong>Seeed XIAO ESP32‑S3 Sense</strong></div>
           <div><span>Camera</span><strong>OV5640 · 240 × 240</strong></div>
-          <div><span data-i18n="format">格式</span><strong>Factory image · 8 MB</strong></div>
-          <div><span data-i18n="verification">验证</span><strong data-i18n="buildVerified">已验证版本</strong></div>
+          <div><span data-i18n="format">格式</span><strong>Dual OTA · 8 MB</strong></div>
+          <div><span data-i18n="verification">验证</span><strong data-i18n="buildVerified">镜像校验通过</strong></div>
         </div>
         <aside class="notice">
           <span class="notice-mark">!</span>
           <div>
             <strong data-i18n="importantNote">重要提示</strong>
             <p data-i18n-html="wifiWarning">
-              安装会清空已保存的 Wi-Fi。重启后连接 <b>Wall-E AI</b> 热点重新配网。
+              仅适用 XIAO ESP32-S3 Sense 8 MB 双分区版。安装前请备份，断开电机电源，升级期间保持供电。首次配网请连接屏幕显示的 Wall-E 热点。
             </p>
           </div>
         </aside>
