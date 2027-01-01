@@ -4,10 +4,10 @@
   ogDescription:"插入 USB。唤醒瓦力。",
   heroTitle:"插入USB接口。<br>唤醒<em>瓦力</em>。",
   heroDescription:"Wall-E AI 官方网页安装程序，无需 VS Code 或额外烧录软件。",
-  webInstaller:"网页安装器", readyToFlash:"准备安装固件",
-  checkingBrowser:"正在检测浏览器…", browserReady:"您的浏览器已就绪",
+  webInstaller:"网页安装器", readyToFlash:"完整固件安装器",
+  checkingBrowser:"正在检测浏览器…", browserReady:"已就绪 · 可烧录",
   useDesktopBrowser:"请用电脑版 Chrome 或 Edge 打开", httpsRequired:"安装页面需要 HTTPS",
-  installButton:"连接并安装 Wall-E AI",
+  installButton:"连接设备并安装固件",
   unsupportedBrowser:"当前设备不支持网页烧录，请使用电脑版 Chrome 或 Edge。",
   openNewTab:"请在新标签页打开安装页以授予 USB 权限。",
   usbHint:"已有支持 OTA 的小车可联网重启更新。USB 烧录时如需保留设置，请勿勾选 Erase device。未授权设备需扫码付款并等待放行。",
@@ -26,10 +26,10 @@
   ogDescription:"Plug in USB. Wake up Wall-E.",
   heroTitle:"Plug in USB.<br>Wake up <em>Wall‑E.</em>",
   heroDescription:"The official installer for Wall-E AI by Harry. No VS Code or separate flashing software required.",
-  webInstaller:"WEB INSTALLER", readyToFlash:"Ready to install firmware",
-  checkingBrowser:"Checking your browser…", browserReady:"Your browser is ready",
+  webInstaller:"WEB INSTALLER", readyToFlash:"Full firmware installer",
+  checkingBrowser:"Checking your browser…", browserReady:"Ready to flash",
   useDesktopBrowser:"Open this page in Chrome or Edge on a computer", httpsRequired:"The installer requires a secure HTTPS connection",
-  installButton:"Connect and install Wall‑E AI",
+  installButton:"Connect and install firmware",
   unsupportedBrowser:"This device does not support browser installation. Use Chrome or Edge on a computer.",
   openNewTab:"Open the installer in a new tab to grant USB access.",
   usbHint:"Compatible cars can update over Wi-Fi on restart. Leave Erase device unchecked to keep settings. Unlicensed devices require QR payment and approval.",
@@ -71,5 +71,7 @@ function setLanguage(language,remember=true){
 }
 languageButtons.forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.language)));
 try{localStorage.removeItem("wall-e-language")}catch(e){}
-setLanguage("zh",false);
+setLanguage(new URLSearchParams(location.search).get('lang')==='en'?'en':'zh',false);
+function showNotes(){if(location.hash==='#updates'){const notes=document.querySelector('#updates');notes.open=true;notes.scrollIntoView({block:'start'})}}
+window.addEventListener('hashchange',showNotes);showNotes();
 document.querySelector("[data-year]").textContent=new Date().getFullYear();

@@ -910,14 +910,67 @@ footer {
     animation-iteration-count: 1 !important;
   }
 }
-.hero{row-gap:24px;padding-bottom:48px}
-.install-pair{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:24px}
-.install-pair .installer-card{max-width:none;min-width:0}
-.desktop-card .install-button{background:#fff;text-decoration:none}
-.desktop-card .install-button:hover{background:#efffb9}
-.desktop-card summary{cursor:pointer;font-weight:700;line-height:1.6}
-.desktop-card ol{font-size:14px;line-height:1.7;padding-left:1.4em;overflow-wrap:anywhere}
-.desktop-card li+li{margin-top:8px}
-html[lang^=zh] .desktop-card [lang=en],html[lang=en] .desktop-card [lang=zh]{display:none}
-@media(max-width:1180px){.hero-showcase{grid-row:3}.install-pair{grid-row:2}}
-@media(max-width:850px){.install-pair{grid-template-columns:1fr;gap:16px}}
+html[lang^=zh] [lang=en],html[lang=en] [lang=zh]{display:none!important}
+body{font-family:Manrope,"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;--paper:#f7f8f4;--ink:#10201e}
+.grain{opacity:.012}
+.hero{row-gap:25px;padding-block:52px 68px;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero-copy,.install-pair{grid-column:1;width:min(100%,604px);justify-self:center;min-width:0}
+.hero-copy{grid-row:1}
+.hero-showcase{grid-column:2;grid-row:1/3;align-self:center}
+h1{font-size:clamp(48px,5vw,82px);line-height:1.13}
+.lede{margin:0;line-height:1.6;font-size:16px}
+.install-pair{grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+.install-pair .installer-card{padding:18px 20px;background:#fff;border:1px solid #d8e6e2;box-shadow:0 17px 42px #143b3410;border-radius:20px;min-width:0;color:#142522;overflow-wrap:anywhere}
+.installer-card .installer-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin:0 0 8px}
+.installer-heading strong{font-size:17px;line-height:1.45}
+.installer-heading .os,.installer-heading .browser-status{font:500 13px/1.5 inherit;font-family:inherit;font-size:13px;letter-spacing:0;text-transform:none;color:#40675e;margin:0;max-width:none}
+.installer-heading .browser-status{font-weight:700;color:#087865;padding-left:18px}
+.browser-status:before{top:6px;left:2px}
+.browser-status[data-state=ready]:before{background:#00927c;box-shadow:0 0 0 4px #dbf1ec}
+.installer-card p,.installer-card li{font-size:13.5px;line-height:1.6;color:#536f69;margin:0 0 12px}
+.installer-card .hint{margin:12px 0 0}
+.install-pair .install-button{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;width:100%;border:0;border-radius:12px;min-height:49px;background:#d9ff54;color:#14220d;box-shadow:0 4px 0 #e7ebe7;text-decoration:none;font-size:17px;font-weight:800;line-height:1.45;text-align:left}
+.install-pair .desktop-card .install-button{color:white;background:#106a58}
+.install-pair .install-button:hover{filter:brightness(.96);transform:translateY(-1px)}
+.install-pair .install-button:active{transform:translateY(2px);box-shadow:none}
+.install-pair .arrow{line-height:1}
+.install-pair details{margin-top:12px;scroll-margin-top:16px}
+.install-pair summary{font-size:13.5px;font-weight:700;color:#096d59;line-height:1.6;cursor:pointer}
+.install-pair details[open] summary{margin-bottom:10px}
+.install-pair ol,.install-pair ul{padding-left:1.45em;margin:0}
+.install-pair ul{list-style:none;padding-left:0}
+.install-pair li b{display:block;color:#105e50}
+.install-pair li:last-child{margin:0}
+esp-web-install-button:not(:defined)>[slot=unsupported],esp-web-install-button:not(:defined)>[slot=not-allowed]{display:none}
+.details{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px 7vw}
+.details>*{min-width:0}
+.spec-list div{display:grid;grid-template-columns:max-content minmax(0,1fr);min-height:50px;padding:12px 0;gap:14px;font-size:14px;line-height:1.6}
+.spec-list strong{overflow-wrap:anywhere}
+.spec-list strong span{color:inherit}
+.spec-list>div>span{white-space:nowrap;color:#b0c3bd}
+.notice>div{min-width:0;overflow-wrap:anywhere}
+html[lang^=zh] :is(h1,h2,h3){letter-spacing:-.025em;line-height:1.24}
+html[lang^=zh] .language-switcher button{font:600 13px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif;white-space:nowrap}
+@media(max-width:1180px){
+ .hero{grid-template-columns:minmax(0,1fr);padding-block:38px}
+ .hero-showcase{grid-column:1;grid-row:3}
+ .details{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:650px){
+ .hero,.steps,.details{padding-inline:clamp(14px,5vw,24px)}
+ .hero{row-gap:18px}
+ .installer-card .installer-heading{gap:5px 10px}
+ .install-pair .installer-card{padding:16px}
+ .site-header{padding-inline:14px;gap:6px;flex-wrap:wrap}
+ .brand{gap:6px;letter-spacing:.035em}
+ .language-switcher{padding:4px;gap:0}
+ .language-switcher button{padding:5px 8px}
+ h1{font-size:clamp(34px,10.8vw,56px)}
+ .steps,.details{padding-block:42px}
+ .notice{padding:16px;gap:12px}
+ .step-grid{grid-template-columns:minmax(0,1fr)}
+ .step-grid li{min-width:0}
+ .spec-list div{font-size:13.5px}
+ .hero-showcase{max-width:100%;min-width:0}
+ .installer-heading .os{font-size:12px}
+}

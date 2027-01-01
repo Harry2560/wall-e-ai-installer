@@ -12,9 +12,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <title>Wall-E AI — Web Installer</title>
     <link rel="preconnect" href="https://unpkg.com">
-    <link rel="stylesheet" href="styles-compact-v3.css?v=center1">
+    <link rel="stylesheet" href="styles-compact-v3.css?v=262a">
     <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
-    <script type="module" src="app-compact-v3.js?v=2.5.8"></script>
+    <script type="module" src="app-compact-v3.js?v=2.6.2"></script>
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -26,7 +26,7 @@
         <span>WALL‑E <b>AI</b></span>
       </a>
       <div class="header-actions">
-        <div class="version"><i></i> Firmware 2.5.8</div>
+        <div class="version"><i></i> Firmware 2.6.2</div>
         <div class="language-switcher" role="group" aria-label="Language">
           <button type="button" data-language="zh" aria-pressed="false">中文</button>
           <span>/</span>
@@ -94,55 +94,21 @@
         </div>
         <div class="install-pair">
           <div class="installer-card" data-installer-panel>
-            <div class="installer-heading">
-              <div>
-                <span class="label" data-i18n="webInstaller">网页安装器</span>
-                <strong data-i18n="readyToFlash">准备安装固件</strong>
-              </div>
-              <span class="browser-status" data-browser-status>
-                正在检测浏览器…
-              </span>
-            </div>
-
-            <esp-web-install-button manifest="manifest.json?v=2.5.8">
-              <button class="install-button" slot="activate" type="button">
-                <span class="usb-icon" aria-hidden="true">⌁</span>
-                <span data-i18n="installButton">连接并安装 Wall-E AI</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </button>
-              <span class="unsupported-message" slot="unsupported" data-i18n="unsupportedBrowser">
-                当前设备不支持网页烧录，请使用电脑版 Chrome 或 Edge。
-              </span>
-              <span class="unsupported-message" slot="not-allowed" data-i18n="openNewTab">
-                请在新标签页打开安装页以授予 USB 权限。
-              </span>
+            <div class="installer-heading"><strong data-i18n="readyToFlash">完整固件安装器</strong><span class="browser-status" data-browser-status>正在检测浏览器…</span></div>
+            <p><span lang="zh">仅支持电脑版 Chrome / Edge，页面需通过 HTTPS 打开。</span><span lang="en">Open this HTTPS page in Chrome or Edge on a computer.</span></p>
+            <esp-web-install-button manifest="manifest.json?v=2.6.2">
+              <button class="install-button" slot="activate" type="button"><span data-i18n="installButton">连接设备并安装固件</span><span class="arrow" aria-hidden="true">→</span></button>
+              <span class="unsupported-message" slot="unsupported" data-i18n="unsupportedBrowser">请使用电脑版 Chrome 或 Edge。</span>
+              <span class="unsupported-message" slot="not-allowed" data-i18n="openNewTab">请在新标签页打开安装页。</span>
             </esp-web-install-button>
-
-            <p class="fine-print" data-i18n="usbHint">
-              已有支持 OTA 的小车可联网重启更新。USB 烧录时如需保留设置，请勿勾选 Erase device。未授权设备需扫码付款并等待放行。
-            </p>
+            <p class="hint"><span lang="zh">支持 OTA 的小车可联网重启更新。USB 烧录时，勾选 Erase device 会清空设置。找不到端口时，按住 BOOT 再连接。</span><span lang="en">Restart online to check for OTA updates. Erase device clears settings. Hold BOOT while connecting if no port appears.</span></p>
+            <details id="updates"><summary><span lang="zh">2.6.2 更新说明</span><span lang="en">What’s new in 2.6.2</span></summary><p><span lang="zh">从公开版 2.5.8 升级将包含以下改动。更新后请刷新小车控制页。</span><span lang="en">Changes since 2.5.8. Reload the robot control page after updating.</span></p><ul><li><b>2.6.2</b><span lang="zh">网页和语音开启同一个跟随模式。关闭网页后小车仍会原地转向。说“停车”或“关闭跟随模式”、点“立即停车”或按 BOOT 键即可停止。相机释放后可再次开启。</span><span lang="en">Web and voice start the same follow session. Closing the page keeps tracking active. Use Stop, BOOT or a voice stop command. Wait for camera release before restarting.</span></li><li><b>2.6.1</b><span lang="zh">自动发现本地音乐服务，优先在局域网搜歌、读取热榜。电台显示实际接收速率，缓冲时显示青色，暂停时显示红色。</span><span lang="en">LAN-first search and charts. Radio shows its receive rate. Buffering appears in cyan and pause in red.</span></li><li><b>2.6.0</b><span lang="zh">优化播放时的微信指令处理。绑定微信瓦力后，可用语音要求拍照发给自己，需配套微信服务。</span><span lang="en">Improved WeChat commands during playback. Sending a photo to yourself by voice requires a linked WeChat service.</span></li><li><b>2.5.9</b><span lang="zh">优化电台换台和缓冲提示，调整图传方向键间距。跟随时只左右转向，不前进。</span><span lang="en">Improved station switching, buffering feedback and spacing of driving controls. Follow mode turns in place.</span></li></ul></details>
           </div>
           <div class="installer-card desktop-card">
-            <div class="installer-heading"><div><span class="label">WINDOWS · 64 BIT</span><strong><span lang="zh">Wall-E AI 控制中心</span><span lang="en">Wall-E AI Control Center</span></strong></div><span class="label">v1.1.2 · 108 MiB</span></div>
-            <a class="install-button" href="https://github.com/Harry2560/wall-e-ai-installer/releases/download/center-v1.1.2/Wall-E-Control-Center-Windows.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span lang="zh">下载电脑助手</span><span lang="en">Download for Windows</span><span class="arrow" aria-hidden="true">→</span></a>
-            <details class="fine-print"><summary><span lang="zh">使用教程 · 连接小车、音乐中心与 25 项工具</span><span lang="en">Setup guide · Wi-Fi, music and 25 tools</span></summary>
-              <ol lang="zh">
-                <li><strong>启动助手</strong>　从托盘退出旧版，完整解压 ZIP，保留 _internal 文件夹，双击 Wall-E-Center.exe。无需安装 Python。</li>
-                <li><strong>连接小车</strong>　电脑和小车连接同一可信局域网。点「查找」，选中自己的小车，点「保存并连接」。找不到时可手动输入小车 IP。只听歌可跳过 MCP。</li>
-                <li><strong>搜索与热歌榜</strong>　从「音乐与共享」打开「音乐中心」，输入歌名或歌手点「搜索」，也可点「热歌榜」查看网易云榜单。点「网易云打开」可在电脑上按平台授权播放。</li>
-                <li><strong>小车播放</strong>　在「音乐与共享」点「选择目录」共享自己的 MP3，小车音乐服务器选「自动发现」。在助手选本地歌曲或匹配到本地文件的榜单歌曲，点「小车播放」。在线搜索结果不含音频。播放时保持助手运行，可开启「登录启动」。</li>
-                <li><strong>语音控制</strong>　在「连接设置」填入自己的小智 MCP 接入点，保存后试说“查询小车状态”。「管理工具」可开关 17 项桌面工具和 8 项小车工具。小车须支持设备 ID，动作请在空旷地面测试，实时频谱显示在电脑上。</li>
-                <li><strong>微信权限</strong>　登录电脑微信并保持桌面解锁。小车「拍照发给自己」需在电脑确认，发至文件传输助手。消息和评论可直接发送。撤回仅限助手本次发送并核实的文字。未读预览与摘要只识别当前可见区域，摘要会把识别文字交给小智。操作朋友圈前请打开目标动态。云端微信需另行绑定。</li>
-              </ol>
-              <ol lang="en">
-                <li><strong>Start.</strong> Quit the old tray app. Extract the full ZIP, keep the _internal folder and run Wall-E-Center.exe. No Python installation is needed.</li>
-                <li><strong>Connect.</strong> Join the same trusted LAN. Find your robot, select it and save. Enter its IP manually if needed. Skip MCP for music only.</li>
-                <li><strong>Browse.</strong> Open Music Center from Music &amp; Sharing. Search by song or artist or browse the NetEase chart. Open the official NetEase page for playback on your PC, subject to availability.</li>
-                <li><strong>Play on the robot.</strong> Share your own MP3 folder and enable automatic music server discovery on the robot. Choose a local track or a chart entry matched to a local file. Search results do not include audio. Keep the app running during playback.</li>
-                <li><strong>Voice control.</strong> Save your own Xiaozhi MCP endpoint, then ask for robot status. Manage 17 desktop and 8 robot tools separately. Robot tools require device ID support. Test motion in an open area. The spectrum appears on the PC.</li>
-                <li><strong>WeChat.</strong> Sign in and keep the desktop unlocked. Confirm photos to File Transfer on your PC. Messages and comments can be sent directly. Recall requires a verified text sent in this session. Open the target Moments post first. Summaries share visible text with Xiaozhi. Pair cloud WeChat separately.</li>
-              </ol>
-            </details>
+            <div class="installer-heading"><strong><span lang="zh">本地助手</span><span lang="en">Local assistant</span></strong><span class="os">Windows x64 · v1.1.3 · 166.0 MiB</span></div>
+            <p><span lang="zh">小车联网后优先使用同一局域网内的音乐服务，本地服务离线时切换到云端。</span><span lang="en">The robot prefers the music service on your LAN and falls back to the cloud when it is offline.</span></p>
+            <a class="install-button" href="https://github.com/Harry2560/wall-e-ai-installer/releases/download/center-v1.1.3/Wall-E-Control-Center-Windows.zip"><span lang="zh">下载本地助手（ZIP）</span><span lang="en">Download local assistant (ZIP)</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            <details><summary><span lang="zh">安装与使用说明</span><span lang="en">Installation and usage</span></summary><ol><li><span lang="zh">退出旧助手，完整解压，保留 _internal 文件夹，双击 Wall-E-Center.exe。无需安装 Python，默认登录 Windows 时启动。</span><span lang="en">Quit the old assistant. Extract the ZIP, keep _internal and run Wall-E-Center.exe. No Python required. Starts at Windows sign-in by default.</span></li><li><span lang="zh">电脑和小车连接同一可信网络。首次发现唯一的小车时自动连接，多台时在“连接设置”核对编号。</span><span lang="en">Use the same trusted network. A single robot connects automatically. Select by device ID if multiple robots appear.</span></li><li><span lang="zh">在“音乐与共享”打开音乐中心，可搜歌、看热榜和选电台。在线搜索只提供曲目信息，在小车上播放需匹配自有 MP3 或授权音源。</span><span lang="en">Use Music Center for search, charts and radio. Online listings provide metadata. Robot playback requires a matching local MP3 or authorized source.</span></li><li><span lang="zh">在“连接设置”填写自己的小智 MCP 接入点，可管理 25 项工具。高德路线查询需 Web 服务 Key。微信自助配对暂未开放。</span><span lang="en">Enter your Xiaozhi MCP endpoint for 25 tools. Amap route lookup requires a Web Service key. WeChat self-pairing is not yet available.</span></li><li><span lang="zh">操作电脑微信前请登录并检查工具权限。发送和评论可能直接执行，摘要会把可见文字交给小智。</span><span lang="en">Check permissions before using desktop WeChat. Messages and comments may be sent immediately. Summaries share visible text with Xiaozhi.</span></li></ol></details>
           </div>
         </div>
       </section>
@@ -182,10 +148,12 @@
           <h2 data-i18n-html="fullInstall">双分区固件，<br>支持无线升级。</h2>
         </div>
         <div class="spec-list">
-          <div><span data-i18n="board">板</span><strong>Seeed XIAO ESP32‑S3 Sense</strong></div>
-          <div><span>Camera</span><strong>OV5640 · 240 × 240</strong></div>
-          <div><span data-i18n="format">格式</span><strong>Dual OTA · 8 MB</strong></div>
-          <div><span data-i18n="verification">验证</span><strong data-i18n="buildVerified">镜像校验通过</strong></div>
+          <div><span><span lang="zh">主控</span><span lang="en">Controller</span></span><strong>Seeed XIAO ESP32-S3 Sense</strong></div>
+          <div><span><span lang="zh">相机</span><span lang="en">Camera</span></span><strong>OV5640</strong></div>
+          <div><span><span lang="zh">屏幕</span><span lang="en">Display</span></span><strong>240 × 240</strong></div>
+          <div><span><span lang="zh">连接</span><span lang="en">Connection</span></span><strong>USB-C · 2.4 GHz Wi-Fi</strong></div>
+          <div><span><span lang="zh">镜像</span><span lang="en">Image</span></span><strong><span lang="zh">8 MB · 双分区</span><span lang="en">8 MB · Dual slot</span></strong></div>
+          <div><span><span lang="zh">方式</span><span lang="en">Method</span></span><strong><span lang="zh">USB 烧录 / OTA 升级</span><span lang="en">USB / OTA</span></strong></div>
         </div>
         <aside class="notice">
           <span class="notice-mark">!</span>
