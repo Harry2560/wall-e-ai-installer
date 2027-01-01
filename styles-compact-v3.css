@@ -367,8 +367,11 @@ esp-web-install-button { display: block; }
   object-fit: cover;
 }
 
-.hero-photo-one img { object-position: 30% 52%; }
-.hero-photo-two img { object-position: 16% 50%; }
+.hero-photo-one img { object-position: 70% 50%; }
+.hero-photo-one,.hero-photo-two { aspect-ratio: 1.12; }
+.hero-photo-two{top:98px;left:112px}
+@media(max-width:650px){.hero-photo-two{top:72px;left:86px}}
+.hero-photo-two img { object-position: 70% 50%; }
 
 .youtube-compact {
   width: 350px;
@@ -923,7 +926,7 @@ h1{font-size:clamp(48px,5vw,82px);line-height:1.13}
 .install-pair .installer-card{padding:18px 20px;background:#fff;border:1px solid #d8e6e2;box-shadow:0 17px 42px #143b3410;border-radius:20px;min-width:0;color:#142522;overflow-wrap:anywhere}
 .installer-card .installer-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin:0 0 8px}
 .installer-heading strong{font-size:17px;line-height:1.45}
-.installer-heading .os,.installer-heading .browser-status{font:500 13px/1.5 inherit;font-family:inherit;font-size:13px;letter-spacing:0;text-transform:none;color:#40675e;margin:0;max-width:none}
+.installer-heading .os,.installer-heading .browser-status{font-family:inherit;font-size:13px;font-weight:500;line-height:1.5;letter-spacing:0;text-transform:none;color:#40675e;margin:0;max-width:none}
 .installer-heading .browser-status{font-weight:700;color:#087865;padding-left:18px}
 .browser-status:before{top:6px;left:2px}
 .browser-status[data-state=ready]:before{background:#00927c;box-shadow:0 0 0 4px #dbf1ec}
