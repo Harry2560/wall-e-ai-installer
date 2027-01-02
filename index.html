@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10130f">
-    <meta name="description" content="Wall-E AI 网页烧录器，浏览器直接给 XIAO ESP32-S3 Sense 安装完整固件。">
+    <meta name="description" content="Wall-E AI 网页烧录器，浏览器直接给 XIAO ESP32-S3 Sense 安装基础固件。">
     <meta property="og:title" content="Wall-E AI — Web Installer">
     <meta property="og:description" content="插入 USB。唤醒瓦力。">
     <meta property="og:image" content="og.png">
@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="stylesheet" href="styles-compact-v3.css?v=262c">
     <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
-    <script type="module" src="app-compact-v3.js?v=2.6.2"></script>
+    <script type="module" src="app-compact-v3.js?v=2.4.1"></script>
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -26,7 +26,7 @@
         <span>WALL‑E <b>AI</b></span>
       </a>
       <div class="header-actions">
-        <div class="version"><i></i> Firmware 2.6.2</div>
+        <div class="version"><i></i> Firmware 2.4.1</div>
         <div class="language-switcher" role="group" aria-label="Language">
           <button type="button" data-language="zh" aria-pressed="false">中文</button>
           <span>/</span>
@@ -94,21 +94,21 @@
         </div>
         <div class="install-pair">
           <div class="installer-card" data-installer-panel>
-            <div class="installer-heading"><strong data-i18n="readyToFlash">完整固件安装器</strong><span class="browser-status" data-browser-status>正在检测浏览器…</span></div>
+            <div class="installer-heading"><strong data-i18n="readyToFlash">基础固件安装器</strong><span class="browser-status" data-browser-status>正在检测浏览器…</span></div>
             <p><span lang="zh">仅支持电脑版 Chrome / Edge，页面需通过 HTTPS 打开。</span><span lang="en">Open this HTTPS page in Chrome or Edge on a computer.</span></p>
-            <esp-web-install-button manifest="manifest.json?v=2.6.2">
+            <esp-web-install-button manifest="manifest.json?v=2.4.1">
               <button class="install-button" slot="activate" type="button"><span data-i18n="installButton">连接设备并安装固件</span><span class="arrow" aria-hidden="true">→</span></button>
               <span class="unsupported-message" slot="unsupported" data-i18n="unsupportedBrowser">请使用电脑版 Chrome 或 Edge。</span>
               <span class="unsupported-message" slot="not-allowed" data-i18n="openNewTab">请在新标签页打开安装页。</span>
             </esp-web-install-button>
-            <p class="hint"><span lang="zh">支持 OTA 的小车可联网重启更新。USB 烧录时，勾选 Erase device 会清空设置。找不到端口时，按住 BOOT 再连接。</span><span lang="en">Restart online to check for OTA updates. Erase device clears settings. Hold BOOT while connecting if no port appears.</span></p>
-            <details id="updates"><summary><span lang="zh">2.6.2 更新说明</span><span lang="en">What’s new in 2.6.2</span></summary><p><span lang="zh">从公开版 2.5.8 升级将包含以下改动。更新后请刷新小车控制页。</span><span lang="en">Changes since 2.5.8. Reload the robot control page after updating.</span></p><ul><li><b>2.6.2</b><span lang="zh">网页和语音开启同一个跟随模式。关闭网页后小车仍会原地转向。说“停车”或“关闭跟随模式”、点“立即停车”或按 BOOT 键即可停止。相机释放后可再次开启。</span><span lang="en">Web and voice start the same follow session. Closing the page keeps tracking active. Use Stop, BOOT or a voice stop command. Wait for camera release before restarting.</span></li><li><b>2.6.1</b><span lang="zh">自动发现本地音乐服务，优先在局域网搜歌、读取热榜。电台显示实际接收速率，缓冲时显示青色，暂停时显示红色。</span><span lang="en">LAN-first search and charts. Radio shows its receive rate. Buffering appears in cyan and pause in red.</span></li><li><b>2.6.0</b><span lang="zh">优化播放时的微信指令处理。绑定微信瓦力后，可用语音要求拍照发给自己，需配套微信服务。</span><span lang="en">Improved WeChat commands during playback. Sending a photo to yourself by voice requires a linked WeChat service.</span></li><li><b>2.5.9</b><span lang="zh">优化电台换台和缓冲提示，调整图传方向键间距。跟随时只左右转向，不前进。</span><span lang="en">Improved station switching, buffering feedback and spacing of driving controls. Follow mode turns in place.</span></li></ul></details>
+            <p class="hint"><span lang="zh">联网后验证授权，自动安装完整版。USB 烧录时，勾选 Erase device 会清空设置。找不到端口时，按住 BOOT 再连接。</span><span lang="en">Connect to Wi-Fi for authorized installation. Erase device clears settings. Hold BOOT while connecting if no port appears.</span></p>
+            <details id="updates"><summary><span lang="zh">2.4.1 更新说明</span><span lang="en">What’s new in 2.4.1</span></summary><p><span lang="zh">网页安装 2.4.1 基础版。连接 Wi-Fi 后，已授权设备自动验签并下载完整版。首次使用请按屏幕金额扫码付款，等待管理员核对放行。</span><span lang="en">USB installs the 2.4.1 base. Once connected to Wi-Fi, approved devices automatically verify and download the full firmware. For first activation, pay the amount shown and wait for approval.</span></p><p><span lang="zh">基础版本 2.4.0 对应原 2.6.2，最新版 2.4.1 对应原 2.6.4。保留双分区，付款页显示金额、橙色提示和本机 MAC。2.5.x、2.6.x 不会自动降级，切换请用 USB。请勿勾选 Erase device，以保留设置和授权凭据。</span><span lang="en">2.4.0 corresponds to the former 2.6.2 and 2.4.1 to the former 2.6.4. The dual-slot layout stays unchanged. The payment screen shows the amount, an orange reminder and the device MAC. Use USB to switch from 2.5.x or 2.6.x. Leave Erase device unchecked to keep settings and credentials.</span></p></details>
           </div>
           <div class="installer-card desktop-card">
             <div class="installer-heading"><strong><span lang="zh">本地助手</span><span lang="en">Local assistant</span></strong><span class="os">Windows x64 · v1.1.5 · 167.5 MiB</span></div>
             <p><span lang="zh">小车联网后优先使用同一局域网内的音乐服务，本地服务离线时切换到云端。</span><span lang="en">The robot prefers the music service on your LAN and falls back to the cloud when it is offline.</span></p>
             <a class="install-button" href="https://github.com/Harry2560/wall-e-ai-installer/releases/download/center-v1.1.5/Wall-E-Control-Center-Windows-1.1.5-pair.zip"><span lang="zh">下载本地助手（ZIP）</span><span lang="en">Download local assistant (ZIP)</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
-            <details><summary><span lang="zh">安装与使用说明</span><span lang="en">Installation and usage</span></summary><ol><li><span lang="zh">退出旧助手，完整解压，保留 _internal 文件夹，双击 Wall-E-Center.exe。无需安装 Python，默认登录 Windows 时启动。</span><span lang="en">Quit the old assistant. Extract the ZIP, keep _internal and run Wall-E-Center.exe. No Python required. Starts at Windows sign-in by default.</span></li><li><span lang="zh">电脑和小车连接同一可信网络。首次发现唯一的小车时自动连接，多台时在“连接设置”核对编号。</span><span lang="en">Use the same trusted network. A single robot connects automatically. Select by device ID if multiple robots appear.</span></li><li><span lang="zh">在“音乐与共享”打开音乐中心，可搜歌、看热榜和选电台。在线搜索只提供曲目信息，在小车上播放需匹配自有 MP3 或授权音源。</span><span lang="en">Use Music Center for search, charts and radio. Online listings provide metadata. Robot playback requires a matching local MP3 or authorized source.</span></li><li><span lang="zh">在“连接设置”填写自己的小智 MCP 接入点，可管理 26 项工具。高德路线查询需 Web 服务 Key。微信电脑自助配对已开放。建议用 2.6.2 固件，在小车网页扫码绑定微信，保持小车在线。</span><span lang="en">Enter your Xiaozhi MCP endpoint for 26 tools. Amap route lookup requires a Web Service key. PC pairing is available. We recommend firmware 2.6.2. Scan the WeChat QR code on the robot’s control page and keep the robot online.</span></li><li><span lang="zh">在助手“微信与地图”中点“配对 / 解除配对”，再点“复制指令”。三分钟内用已绑定的微信发到自己的瓦力私聊。仅配对可信电脑，不要转发配对码。每辆车限一台自助配对电脑，换电脑前先解除配对。</span><span lang="en">Under WeChat &amp; Maps, select Pair / Unpair and copy the command. Send it to your private Wall-E chat from the linked account within three minutes. Pair only a trusted PC and keep the code private. Unpair the previous PC before switching.</span></li><li><span lang="zh">显示“电脑直连”后，助手可接收并回复瓦力私聊消息。电脑离线时云端接管，操作桌面微信仍需要电脑在线。</span><span lang="en">Once connected, the PC can read and reply to your Wall-E chats. The cloud takes over when the PC goes offline. Desktop WeChat actions still require the PC.</span></li><li><span lang="zh">操作电脑微信前请登录并检查工具权限。发送和评论可能直接执行，摘要会把可见文字交给小智。</span><span lang="en">Check permissions before using desktop WeChat. Messages and comments may be sent immediately. Summaries share visible text with Xiaozhi.</span></li><li><span lang="zh">给微信好友发原生语音条前，请先保存权限，打开“工具权限 → 微信语音检测”。需要 Realtek 扬声器和立体声混音，录制时电脑会外放正文。未配置个人小智语音时使用 Windows 普通话。此功能从个人账号发送，机器人回复本人的语音条可能不显示。</span><span lang="en">To send voice notes to contacts, save permissions and run the WeChat voice check under Tool permissions. Realtek speakers and Stereo Mix are required. The PC plays the message aloud. Windows Mandarin is used without a personal Xiaozhi voice configuration. Messages are sent from your own account. Voice replies from the bot may not appear.</span></li></ol></details>
+            <details><summary><span lang="zh">安装与使用说明</span><span lang="en">Installation and usage</span></summary><ol><li><span lang="zh">退出旧助手，完整解压，保留 _internal 文件夹，双击 Wall-E-Center.exe。无需安装 Python，默认登录 Windows 时启动。</span><span lang="en">Quit the old assistant. Extract the ZIP, keep _internal and run Wall-E-Center.exe. No Python required. Starts at Windows sign-in by default.</span></li><li><span lang="zh">电脑和小车连接同一可信网络。首次发现唯一的小车时自动连接，多台时在“连接设置”核对编号。</span><span lang="en">Use the same trusted network. A single robot connects automatically. Select by device ID if multiple robots appear.</span></li><li><span lang="zh">在“音乐与共享”打开音乐中心，可搜歌、看热榜和选电台。在线搜索只提供曲目信息，在小车上播放需匹配自有 MP3 或授权音源。</span><span lang="en">Use Music Center for search, charts and radio. Online listings provide metadata. Robot playback requires a matching local MP3 or authorized source.</span></li><li><span lang="zh">在“连接设置”填写自己的小智 MCP 接入点，可管理 26 项工具。高德路线查询需 Web 服务 Key。微信电脑自助配对已开放。建议用 2.4.1 固件，在小车网页扫码绑定微信，保持小车在线。</span><span lang="en">Enter your Xiaozhi MCP endpoint for 26 tools. Amap route lookup requires a Web Service key. PC pairing is available. We recommend firmware 2.4.1. Scan the WeChat QR code on the robot’s control page and keep the robot online.</span></li><li><span lang="zh">在助手“微信与地图”中点“配对 / 解除配对”，再点“复制指令”。三分钟内用已绑定的微信发到自己的瓦力私聊。仅配对可信电脑，不要转发配对码。每辆车限一台自助配对电脑，换电脑前先解除配对。</span><span lang="en">Under WeChat &amp; Maps, select Pair / Unpair and copy the command. Send it to your private Wall-E chat from the linked account within three minutes. Pair only a trusted PC and keep the code private. Unpair the previous PC before switching.</span></li><li><span lang="zh">显示“电脑直连”后，助手可接收并回复瓦力私聊消息。电脑离线时云端接管，操作桌面微信仍需要电脑在线。</span><span lang="en">Once connected, the PC can read and reply to your Wall-E chats. The cloud takes over when the PC goes offline. Desktop WeChat actions still require the PC.</span></li><li><span lang="zh">操作电脑微信前请登录并检查工具权限。发送和评论可能直接执行，摘要会把可见文字交给小智。</span><span lang="en">Check permissions before using desktop WeChat. Messages and comments may be sent immediately. Summaries share visible text with Xiaozhi.</span></li><li><span lang="zh">给微信好友发原生语音条前，请先保存权限，打开“工具权限 → 微信语音检测”。需要 Realtek 扬声器和立体声混音，录制时电脑会外放正文。未配置个人小智语音时使用 Windows 普通话。此功能从个人账号发送，机器人回复本人的语音条可能不显示。</span><span lang="en">To send voice notes to contacts, save permissions and run the WeChat voice check under Tool permissions. Realtek speakers and Stereo Mix are required. The PC plays the message aloud. Windows Mandarin is used without a personal Xiaozhi voice configuration. Messages are sent from your own account. Voice replies from the bot may not appear.</span></li></ol></details>
           </div>
         </div>
       </section>
@@ -117,7 +117,7 @@
         <div class="section-heading">
           <span class="section-index">01—03</span>
           <h2 id="steps-title" data-i18n="threeSteps">三步搞定</h2>
-          <p data-i18n="localProcess">整个安装过程都在您的本地计算机上运行。</p>
+          <p data-i18n="localProcess">联网验证授权后自动安装完整版。</p>
         </div>
 
         <ol class="step-grid">
@@ -137,7 +137,7 @@
             <span class="step-number">03</span>
             <div class="step-icon spark" aria-hidden="true">✦</div>
             <h3 data-i18n="stepThreeTitle">醒吧，瓦力</h3>
-            <p data-i18n="stepThreeBody">烧录中请勿拔线，完成后设备将自动重启。</p>
+            <p data-i18n="stepThreeBody">配网后等待授权和安装完成，请勿断电。</p>
           </li>
         </ol>
       </section>

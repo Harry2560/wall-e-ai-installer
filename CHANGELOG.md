@@ -1,18 +1,15 @@
 # Wall-E AI 固件更新记录
 
-## 2.6.2 · 相对上一公开版 2.5.8
+## 2.4.1 · 版本编号调整与签名分发
 
-网页与语音跟随统一，关网页后仍可跟随。优化电台换台、缓冲速率和音乐服务自动发现。
+网页安装 2.4.1 基础版。连接 Wi-Fi 后，已授权设备自动验签并下载完整版。首次使用请按屏幕金额扫码付款，等待管理员核对放行。
 
-本次包含以下开发版本的改动。
+本版沿用 2.6.4 的功能，版本号调整为 2.4.1。保留双分区，付款页显示金额、橙色提示和本机 MAC。2.5.x、2.6.x 不会自动降级，切换请用 USB。请勿勾选 Erase device，以保留设置和授权凭据。
 
-- **2.6.2**　网页和语音开启同一个跟随模式。关闭网页后小车仍会原地转向。说“停车”或“关闭跟随模式”、点“立即停车”或按 BOOT 键即可停止。相机释放后可再次开启。
-- **2.6.1**　自动发现本地音乐服务，优先在局域网搜歌、读取热榜。电台显示实际接收速率，缓冲时显示青色，暂停时显示红色。
-- **2.6.0**　优化播放时的微信指令处理。绑定微信瓦力后，可用语音要求拍照发给自己，需配套微信服务。
-- **2.5.9**　优化电台换台和缓冲提示，调整图传方向键间距。跟随时只左右转向，不前进。
+USB installs the 2.4.1 base. Once connected to Wi-Fi, approved devices automatically verify and download the full firmware. For first activation, pay the amount shown and wait for approval.
 
-支持 XIAO ESP32-S3 Sense 8 MB 双分区版。升级后请刷新已打开的控制页。
+This release renumbers the 2.6.4 feature set to 2.4.1. The dual-slot layout stays unchanged. The payment screen shows the amount, an orange reminder and the device MAC. Use USB to switch from 2.5.x or 2.6.x. Leave Erase device unchecked to keep settings and credentials.
 
-## Windows 本地助手 1.1.3 · 汽车总动员MCP
+## 2.4.0 · 基础版本（原 2.6.2）
 
-支持自动发现、音乐中心、电台中继、播放页预览和高德地图选项。微信自助配对需配套服务，暂未开放。
+网页和语音统一使用跟随模式，保留电台换台、缓冲速率和本地音乐服务自动发现。此版本支持联网检查 2.4.1，首次迁移经基础安装镜像完成。保留设备授权和双分区。
