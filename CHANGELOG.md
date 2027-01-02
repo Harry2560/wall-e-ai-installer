@@ -1,15 +1,9 @@
 # Wall-E AI 固件更新记录
 
-## 2.4.1 · 版本编号调整与签名分发
+## 2.4.0 · USB 烧录版
 
-网页安装 2.4.1 基础版。连接 Wi-Fi 后，已授权设备自动验签并下载完整版。首次使用请按屏幕金额扫码付款，等待管理员核对放行。
+首次联网请按屏幕显示金额扫码付款，等待管理员核对放行。放行后小车会重启并检查无线升级，请保持供电。已放行设备保留原凭据即可使用。
 
-本版沿用 2.6.4 的功能，版本号调整为 2.4.1。保留双分区，付款页显示金额、橙色提示和本机 MAC。2.5.x、2.6.x 不会自动降级，切换请用 USB。请勿勾选 Erase device，以保留设置和授权凭据。
+沿用双分区，支持跟随、本地音乐服务和电台。付款屏显示金额、橙色提示和本机 MAC。首次启动先确认当前运行分区，后台放行后再检查无线升级。
 
-USB installs the 2.4.1 base. Once connected to Wi-Fi, approved devices automatically verify and download the full firmware. For first activation, pay the amount shown and wait for approval.
-
-This release renumbers the 2.6.4 feature set to 2.4.1. The dual-slot layout stays unchanged. The payment screen shows the amount, an orange reminder and the device MAC. Use USB to switch from 2.5.x or 2.6.x. Leave Erase device unchecked to keep settings and credentials.
-
-## 2.4.0 · 基础版本（原 2.6.2）
-
-网页和语音统一使用跟随模式，保留电台换台、缓冲速率和本地音乐服务自动发现。此版本支持联网检查 2.4.1，首次迁移经基础安装镜像完成。保留设备授权和双分区。
+For first activation, pay the amount on the screen and wait for approval. Keep the robot powered while it restarts and checks for wireless updates. Keep existing credentials on approved devices.
